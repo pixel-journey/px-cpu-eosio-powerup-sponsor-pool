@@ -15,3 +15,24 @@ export function canClaim(c: ClaimCheck): { ok: true } | { ok: false; reason: str
   if (c.payment > c.pool_balance) return { ok: false, reason: "insufficient pool" };
   return { ok: true };
 }
+
+/**
+ * Spare under the tighter of max_payment and pool_balance, after a claim that already passes.
+ * Does not rent CPU. Does not change the check object.
+ */
+export function paymentHeadroom(
+  c: ClaimCheck
+):
+  | { ok: false; reason: string }
+  | { ok: true; spare: number; tighter: "max_payment" | "pool_balance" | "tie" } {
+  const gate = canClaim(c);
+  if (!gate.ok) return gate;
+  const spare = Math.min(c.max_payment, c.pool_balance) - c.payment;
+  const tighter =
+    c.max_payment < c.pool_balance
+      ? "max_payment"
+      : c.pool_balance < c.max_payment
+        ? "pool_balance"
+        : "tie";
+  return { ok: true, spare, tighter };
+}
