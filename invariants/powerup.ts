@@ -36,3 +36,15 @@ export function paymentHeadroom(
         : "tie";
   return { ok: true, spare, tighter };
 }
+
+/**
+ * Quota left after one successful claim unit.
+ * Does not mutate the check; does not call PowerUp.
+ */
+export function quotaAfterClaim(
+  c: ClaimCheck
+): { ok: false; reason: string } | { ok: true; remaining: number } {
+  const gate = canClaim(c);
+  if (!gate.ok) return gate;
+  return { ok: true, remaining: c.remaining_quota - 1 };
+}
