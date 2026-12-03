@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { canClaim } from "./powerup.ts";
+import { canClaim, paymentHeadroom } from "./powerup.ts";
 
 const base = {
   caller: "alice",
@@ -73,4 +73,25 @@ test("canClaim does not write; second call on same object still ok", () => {
   assert.equal(canClaim(c).ok, true);
   assert.equal(c.remaining_quota, 3);
   assert.equal(c.pool_balance, 1000);
+});
+
+test("headroom is 50 under max_payment, and 0 when the pool is the tighter cap", () => {
+  const wide = paymentHeadroom(base);
+  assert.equal(wide.ok, true);
+  if (!wide.ok) return;
+  assert.equal(wide.spare, 50);
+  assert.equal(wide.tighter, "max_payment");
+
+  const tight = paymentHeadroom({
+    ...base,
+    payment: 40,
+    max_payment: 100,
+    pool_balance: 40,
+  });
+  assert.equal(tight.ok, true);
+  if (!tight.ok) return;
+  assert.equal(tight.spare, 0);
+  assert.equal(tight.tighter, "pool_balance");
+
+  assert.equal(paymentHeadroom({ ...base, caller: "bob" }).ok, false);
 });
