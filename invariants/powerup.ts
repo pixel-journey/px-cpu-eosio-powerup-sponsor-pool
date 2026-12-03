@@ -16,6 +16,11 @@ export function canClaim(c: ClaimCheck): { ok: true } | { ok: false; reason: str
   return { ok: true };
 }
 
+/** True when remaining_quota is already at or below zero. */
+export function isQuotaExhausted(c: ClaimCheck): boolean {
+  return c.remaining_quota <= 0;
+}
+
 /**
  * Spare under the tighter of max_payment and pool_balance, after a claim that already passes.
  * Does not rent CPU. Does not change the check object.
