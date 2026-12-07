@@ -31,6 +31,11 @@ export function isClaimable(c: ClaimCheck): boolean {
   return canClaim(c).ok;
 }
 
+/** True when caller is the same account as holder. */
+export function isHolderMatch(c: ClaimCheck): boolean {
+  return c.caller === c.holder;
+}
+
 /**
  * Spare under the tighter of max_payment and pool_balance, after a claim that already passes.
  * Does not rent CPU. Does not change the check object.
