@@ -36,6 +36,11 @@ export function isHolderMatch(c: ClaimCheck): boolean {
   return c.caller === c.holder;
 }
 
+/** True when payment is larger than max_payment. Does not call PowerUp. */
+export function isOverMaxPayment(c: ClaimCheck): boolean {
+  return c.payment > c.max_payment;
+}
+
 /**
  * Spare under the tighter of max_payment and pool_balance, after a claim that already passes.
  * Does not rent CPU. Does not change the check object.
