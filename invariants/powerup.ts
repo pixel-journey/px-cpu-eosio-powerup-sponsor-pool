@@ -21,6 +21,11 @@ export function isQuotaExhausted(c: ClaimCheck): boolean {
   return c.remaining_quota <= 0;
 }
 
+/** True when remaining_quota is strictly positive. Does not call PowerUp. */
+export function isQuotaLeft(c: ClaimCheck): boolean {
+  return c.remaining_quota > 0;
+}
+
 /** True when payment is larger than pool_balance. Does not call PowerUp. */
 export function isPoolShort(c: ClaimCheck): boolean {
   return c.payment > c.pool_balance;
