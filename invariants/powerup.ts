@@ -31,6 +31,11 @@ export function isPoolShort(c: ClaimCheck): boolean {
   return c.payment > c.pool_balance;
 }
 
+/** True when payment fits inside pool_balance. Does not call PowerUp. */
+export function isPoolSufficient(c: ClaimCheck): boolean {
+  return c.payment <= c.pool_balance;
+}
+
 /** True when canClaim would succeed (holder, payment, quota, pool). */
 export function isClaimable(c: ClaimCheck): boolean {
   return canClaim(c).ok;
