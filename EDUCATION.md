@@ -33,6 +33,7 @@ pool_balance     1000
 | payment 0 or -10 | `ok: false` |
 | quota 0 | `ok: false`, reason matches `quota` |
 | payment 80, max 100, pool 40 | `ok: false`, reason matches `insufficient pool` |
+| payment 80, max 70, pool 40 | `ok: false`, reason matches `max_payment` |
 
 Nothing in the success case spends the quota or the pool. A second call with the same object still returns ok. The function is a predicate.
 
@@ -53,7 +54,9 @@ npm test
 
 1. The happy path does not return a transaction id.
 2. Non-positive payments are refused. The test does not assert the reason string. The source reason is `non-positive payment`.
-3. Payment 80 fails the pool check only because 80 is still within max 100. If max were 70, the max check would fail first. That pair is not a test.
+3. Payment 80, max 100, pool 40 is `insufficient pool`. Payment 80, max 70, pool 40 is `exceeds max_payment`. Both are tested.
+
+See [POWERUP-IS-NOT-RAM.md](POWERUP-IS-NOT-RAM.md). PowerUp rents CPU and NET. It does not buy RAM, and this predicate does not send it.
 
 ---
 
@@ -68,11 +71,11 @@ npm test
 6. otherwise                  → { ok: true }
 ```
 
-The insufficient-pool test sets payment 80, max 100, pool 40 so the failure is step 5, not step 3. If you change max to 10 while debugging and still expect "insufficient pool," you will mis-read the lab.
+The insufficient-pool test sets payment 80, max 100, pool 40 so the failure is step 5, not step 3. Payment 80, max 70, pool 40 fails step 3 (`exceeds max_payment`) even though the pool is also short. The test `max check wins when the pool is also short` locks that order.
 
 Quota 0 fails even if the pool is full. The test locks that.
 
-These are JavaScript `number`s, not `bigint`. A payment of `50.5` fails step 2 (`Number.isInteger`). No test passes a fractional payment. Amounts that matter on chain should not stay in `number`. See the dex-tax course for `Number(MAX_AMOUNT)` collapsing. This file does not demonstrate that collapse. It also does not guard it.
+These are JavaScript `number`s, not `bigint`. A payment of `50.5` fails step 2 (`Number.isInteger`). The test `50.5 is refused as a non-integer` locks that. `1.5` is refused the same way. Amounts that matter on chain should not stay in `number`. See the dex-tax course for `Number(MAX_AMOUNT)` collapsing. This file does not demonstrate that collapse. It also does not guard it.
 
 ### Attack → test
 
@@ -88,7 +91,7 @@ These are JavaScript `number`s, not `bigint`. A payment of `50.5` fails step 2 (
 
 ## Masterclass — a green predicate is not a CPU rental
 
-`eosio::powerup` is a system action: you pay WAX, you name the receiver, you set `max_payment` so a price move cannot take more than you allowed. This function does not build that action. `client/wharfkit-demo.ts` is not a passing integration test unless `npm test` runs it. The executed file is `invariants/powerup.test.ts`.
+`eosio::powerup` is a system action: you pay WAX, you name the receiver, you set `max_payment` so a price move cannot take more than you allowed. This function does not build that action. `client/wharfkit-demo.ts` throws. It does not import `@wharfkit/session` and it does not call `transact`. The executed file is `invariants/powerup.test.ts`.
 
 What a real sponsor still has to do, in one transaction, after `canClaim` would have returned ok:
 
@@ -98,13 +101,14 @@ What a real sponsor still has to do, in one transaction, after `canClaim` would 
 4. Use the chain's token amount, not a JavaScript number, for `payment`, `max_payment`, and `pool_balance`.
 5. Send `powerup` with a constant action name. No user-supplied action name.
 
-The sketch under `contracts/src/` does not change the rung. It is uncompiled. The test wins until a pinned CDT build exists.
+The sketch under `contracts/src/` does not change the rung. It is uncompiled. Its `daily_claims < 2` cap is not what `canClaim` tests. The test wins until a pinned CDT build exists.
 
 ### Exercise
 
 1. Happy path. `ok`? (true. Tested.)
 2. Quota 0 and a full pool. Which reason? (`quota exhausted`. The quota check is before the pool check. Tested.)
 3. Does a successful `canClaim` reduce `remaining_quota`? (No. Call it again on the same object. Derived from the source: it returns a result and does not write.)
+4. Payment 80, max 70, pool 40. Which reason? (`exceeds max_payment`. Tested.)
 
 ---
 
@@ -113,3 +117,4 @@ The sketch under `contracts/src/` does not change the rung. It is uncompiled. Th
 - That Alice owns a Pixal
 - A sent `eosio::powerup` transaction
 - A quota that decreases
+- That PowerUp bought RAM
