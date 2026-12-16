@@ -95,3 +95,15 @@ test("headroom is 50 under max_payment, and 0 when the pool is the tighter cap",
 
   assert.equal(paymentHeadroom({ ...base, caller: "bob" }).ok, false);
 });
+
+test("max check wins when the pool is also short", () => {
+  const r = canClaim({ ...base, payment: 80, max_payment: 70, pool_balance: 40 });
+  assert.equal(r.ok, false);
+  if (!r.ok) assert.match(r.reason, /max_payment/);
+});
+
+test("50.5 is refused as a non-integer", () => {
+  const r = canClaim({ ...base, payment: 50.5 });
+  assert.equal(r.ok, false);
+  if (!r.ok) assert.match(r.reason, /non-positive payment/);
+});
