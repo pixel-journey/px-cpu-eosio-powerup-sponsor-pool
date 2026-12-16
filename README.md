@@ -14,6 +14,7 @@
 | --- | --- |
 | [EDUCATION.md](EDUCATION.md) | Full course |
 | [WORKED-EXAMPLES.md](WORKED-EXAMPLES.md) | Five gates + desk |
+| [POWERUP-IS-NOT-RAM.md](POWERUP-IS-NOT-RAM.md) | PowerUp versus RAM, and why the C++ sketch is not the test |
 | [TIPS.md](TIPS.md) | Pure predicate |
 | [SECURITY.md](SECURITY.md) | Abuse surface |
 | [SOURCES.md](SOURCES.md) | Official |
@@ -24,6 +25,8 @@
 | --- | --- |
 | Valid holder + payment + quota + pool | ok |
 | Wrong caller / bounds / quota / pool | refused |
+| Payment 80, max 70, pool 40 | `exceeds max_payment`, not the pool |
+| Payment 50.5 | refused |
 | canClaim | pure |
 | Sequential desk | drains then refuses |
 
