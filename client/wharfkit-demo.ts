@@ -1,16 +1,9 @@
-import { Session } from "@wharfkit/session";
-
-const CONTRACT = "replaceaccount";
-
-export async function claimCpu(session: Session) {
-  return session.transact({
-    actions: [
-      {
-        account: CONTRACT,
-        name: "claimcpu",
-        authorization: [session.permissionLevel],
-        data: { user: session.actor },
-      },
-    ],
-  });
+/**
+ * Not executed by npm test.
+ * This lab does not send eosio::powerup and does not depend on @wharfkit/session.
+ */
+export function claimCpu(): never {
+  throw new Error(
+    "px-cpu-eosio-powerup-sponsor-pool does not broadcast. canClaim is a predicate. A host may build eosio::powerup only after the user signs it.",
+  );
 }
