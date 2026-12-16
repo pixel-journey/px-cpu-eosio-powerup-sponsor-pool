@@ -4,7 +4,7 @@
 > **Sources:** [SOURCES.md](SOURCES.md)  
 > **Vault:** `px-contract-examples-vault` (private index; not this public course)
 
-**Goal:** Teach the sponsor checks before a pool would pay `powerup`: caller is the holder, payment is a positive integer ≤ `max_payment`, quota remains, and the pool covers it.
+**Goal:** Teach the sponsor checks before a pool would pay `powerup`: caller is the holder, payment is a positive integer ≤ `max_payment`, quota remains, and the pool covers it. Also teach how to read **CPU / NET / RAM** from a `get_account` snapshot so a full RAM quota is not mistaken for a PowerUp need.
 
 **Code under test:** `npm test` (unit + sequential composition). **Does not** call PowerUp or broadcast.
 
@@ -13,6 +13,7 @@
 | Doc | Role |
 | --- | --- |
 | [EDUCATION.md](EDUCATION.md) | Full course |
+| [RESOURCES.md](RESOURCES.md) | `get_account` limits; RAM is not PowerUp |
 | [WORKED-EXAMPLES.md](WORKED-EXAMPLES.md) | Five gates + desk |
 | [POWERUP-IS-NOT-RAM.md](POWERUP-IS-NOT-RAM.md) | PowerUp versus RAM, and why the C++ sketch is not the test |
 | [TIPS.md](TIPS.md) | Pure predicate |
@@ -29,6 +30,9 @@
 | Payment 50.5 | refused |
 | canClaim | pure |
 | Sequential desk | drains then refuses |
+| Full RAM before empty CPU | `likelyBlocker` is `ram` |
+| `powerupDoesNotBuyRam` | always true |
+| `get_account` builder | unsent |
 
 ```bash
 npm test
