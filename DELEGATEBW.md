@@ -7,6 +7,7 @@
 | **PowerUp** | Short-lived CPU/NET rental paid in WAX; sponsor pool gates live in this repo |
 | **delegatebw** | Stake WAX for bandwidth weight; can transfer ownership of that stake |
 | **undelegatebw** | Start unstake; funds are **not** instantly liquid |
+| **refund** | After the refund delay, owner claims matured WAX. No client amount. Course: [REFUND.md](REFUND.md). |
 
 ## Locked rules
 
@@ -18,6 +19,7 @@
 | `transfer: true` | Stake weight ownership moves toward receiver |
 | PowerUp ≡ delegatebw | **False** |
 | Undelegate = liquid | **False** |
+| Teaching refund delay | **259200** s; re-check chain global |
 
 Account creation still needs RAM separately ([wax-ram-cleanup-garbage-collection-assistant](https://github.com/pixel-journey/wax-ram-cleanup-garbage-collection-assistant)). Quantity precision rules: [px-invariant-kit](https://github.com/pixel-journey/px-invariant-kit).
 
