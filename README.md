@@ -4,7 +4,7 @@
 > **Sources:** [SOURCES.md](SOURCES.md)  
 > **Vault:** `px-contract-examples-vault` (private index; not this public course)
 
-**Goal:** Teach the sponsor checks before a pool would pay `powerup`: caller is the holder, payment is a positive integer ≤ `max_payment`, quota remains, and the pool covers it. Also teach how to read **CPU / NET / RAM** from a `get_account` snapshot so a full RAM quota is not mistaken for a PowerUp need. Stake via **delegatebw** is a different tool — [DELEGATEBW.md](DELEGATEBW.md).
+**Goal:** Teach the sponsor checks before a pool would pay `powerup`: caller is the holder, payment is a positive integer ≤ `max_payment`, quota remains, and the pool covers it. Also teach how to read **CPU / NET / RAM** from a `get_account` snapshot so a full RAM quota is not mistaken for a PowerUp need. Stake via **delegatebw** is a different tool — [DELEGATEBW.md](DELEGATEBW.md). RAM market actions — [RAM.md](RAM.md).
 
 **Code under test:** `npm test` (unit + sequential composition). **Does not** call PowerUp or broadcast.
 
@@ -14,7 +14,9 @@
 | --- | --- |
 | [EDUCATION.md](EDUCATION.md) | Full course |
 | [RESOURCES.md](RESOURCES.md) | `get_account` limits; RAM is not PowerUp |
+| [RAM.md](RAM.md) | Unsigned `buyram` / `buyrambytes` / `sellram` |
 | [DELEGATEBW.md](DELEGATEBW.md) | Stake vs PowerUp; transfer flag |
+| [CREATE-ACCOUNT.md](CREATE-ACCOUNT.md) | newaccount + buyrambytes + delegatebw |
 | [WORKED-EXAMPLES.md](WORKED-EXAMPLES.md) | Five gates + desk |
 | [POWERUP-IS-NOT-RAM.md](POWERUP-IS-NOT-RAM.md) | PowerUp versus RAM, and why the C++ sketch is not the test |
 | [TIPS.md](TIPS.md) | Pure predicate |
@@ -35,6 +37,7 @@
 | `powerupDoesNotBuyRam` | always true |
 | `powerupIsNotDelegatebw` | always true |
 | `get_account` builder | unsent |
+| RAM quant / bytes hygiene | refused zero quant and out-of-range bytes |
 
 ```bash
 npm test
