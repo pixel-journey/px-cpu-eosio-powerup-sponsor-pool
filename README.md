@@ -4,7 +4,7 @@
 > **Sources:** [SOURCES.md](SOURCES.md)  
 > **Vault:** `px-contract-examples-vault` (private index; not this public course)
 
-**Goal:** Teach the sponsor checks before a pool would pay `powerup`: caller is the holder, payment is a positive integer ≤ `max_payment`, quota remains, and the pool covers it. Also teach how to read **CPU / NET / RAM** from a `get_account` snapshot so a full RAM quota is not mistaken for a PowerUp need. Stake via **delegatebw** is a different tool — [DELEGATEBW.md](DELEGATEBW.md). RAM market actions — [RAM.md](RAM.md). Wallet submit for the rent itself — [POWERUP-SUBMIT.md](POWERUP-SUBMIT.md).
+**Goal:** Teach the sponsor checks before a pool would pay `powerup`: caller is the holder, payment is a positive integer ≤ `max_payment`, quota remains, and the pool covers it. Also teach how to read **CPU / NET / RAM** from a `get_account` snapshot so a full RAM quota is not mistaken for a PowerUp need. Stake via **delegatebw** is a different tool — [DELEGATEBW.md](DELEGATEBW.md). RAM market actions — [RAM.md](RAM.md). Wallet submit for the rent itself — [POWERUP-SUBMIT.md](POWERUP-SUBMIT.md). Producer voting / claim — [VOTE-CLAIM.md](VOTE-CLAIM.md).
 
 **Code under test:** `npm test` (unit + sequential composition). **Does not** call PowerUp or broadcast.
 
@@ -18,6 +18,7 @@
 | [RAM.md](RAM.md) | Unsigned `buyram` / `buyrambytes` / `sellram` |
 | [DELEGATEBW.md](DELEGATEBW.md) | Stake vs PowerUp; transfer flag |
 | [CREATE-ACCOUNT.md](CREATE-ACCOUNT.md) | newaccount + buyrambytes + delegatebw |
+| [VOTE-CLAIM.md](VOTE-CLAIM.md) | voteproducer + claimrewards |
 | [WORKED-EXAMPLES.md](WORKED-EXAMPLES.md) | Five gates + desk |
 | [POWERUP-IS-NOT-RAM.md](POWERUP-IS-NOT-RAM.md) | PowerUp versus RAM, and why the C++ sketch is not the test |
 | [TIPS.md](TIPS.md) | Pure predicate |
@@ -41,6 +42,7 @@
 | RAM quant / bytes hygiene | refused zero quant and out-of-range bytes |
 | powerup days / max_payment hygiene | refused zero days and zero payment |
 | `claimIsNotReservation` | always true |
+| voteproducer | proxy XOR producers; max 30; sorted |
 
 ```bash
 npm test
