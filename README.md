@@ -4,7 +4,7 @@
 > **Sources:** [SOURCES.md](SOURCES.md)  
 > **Vault:** `px-contract-examples-vault` (private index; not this public course)
 
-**Goal:** Teach the sponsor checks before a pool would pay `powerup`: caller is the holder, payment is a positive integer ≤ `max_payment`, quota remains, and the pool covers it. Also teach how to read **CPU / NET / RAM** from a `get_account` snapshot so a full RAM quota is not mistaken for a PowerUp need. Stake via **delegatebw** is a different tool — [DELEGATEBW.md](DELEGATEBW.md). RAM market actions — [RAM.md](RAM.md).
+**Goal:** Teach the sponsor checks before a pool would pay `powerup`: caller is the holder, payment is a positive integer ≤ `max_payment`, quota remains, and the pool covers it. Also teach how to read **CPU / NET / RAM** from a `get_account` snapshot so a full RAM quota is not mistaken for a PowerUp need. Stake via **delegatebw** is a different tool — [DELEGATEBW.md](DELEGATEBW.md). RAM market actions — [RAM.md](RAM.md). Wallet submit for the rent itself — [POWERUP-SUBMIT.md](POWERUP-SUBMIT.md).
 
 **Code under test:** `npm test` (unit + sequential composition). **Does not** call PowerUp or broadcast.
 
@@ -14,6 +14,7 @@
 | --- | --- |
 | [EDUCATION.md](EDUCATION.md) | Full course |
 | [RESOURCES.md](RESOURCES.md) | `get_account` limits; RAM is not PowerUp |
+| [POWERUP-SUBMIT.md](POWERUP-SUBMIT.md) | Unsigned `eosio::powerup` after `canClaim` |
 | [RAM.md](RAM.md) | Unsigned `buyram` / `buyrambytes` / `sellram` |
 | [DELEGATEBW.md](DELEGATEBW.md) | Stake vs PowerUp; transfer flag |
 | [CREATE-ACCOUNT.md](CREATE-ACCOUNT.md) | newaccount + buyrambytes + delegatebw |
@@ -38,6 +39,8 @@
 | `powerupIsNotDelegatebw` | always true |
 | `get_account` builder | unsent |
 | RAM quant / bytes hygiene | refused zero quant and out-of-range bytes |
+| powerup days / max_payment hygiene | refused zero days and zero payment |
+| `claimIsNotReservation` | always true |
 
 ```bash
 npm test
