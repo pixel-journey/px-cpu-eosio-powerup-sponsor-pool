@@ -10,7 +10,7 @@
 | RAM | **Not** on this action. Use `buyram` or `buyrambytes`. |
 | CPU / NET | **Not** on this action. Use `delegatebw` or PowerUp. |
 
-A usable account is usually three actions in one transaction: `newaccount`, then RAM, then bandwidth. Signing that bundle still needs fresh TAPOS ([wax-offline-transaction-queue](https://github.com/pixel-journey/wax-offline-transaction-queue)).
+A usable account is usually three actions in one transaction: `newaccount`, then RAM, then bandwidth. The ready-to-submit list is [CREATE-ACCOUNT.md](CREATE-ACCOUNT.md) (`buildCreateAccountActions`). Signing that bundle still needs fresh TAPOS ([wax-offline-transaction-queue](https://github.com/pixel-journey/wax-offline-transaction-queue)).
 
 RAM quantity vs bytes: [wax-ram-cleanup-garbage-collection-assistant](https://github.com/pixel-journey/wax-ram-cleanup-garbage-collection-assistant). Stake vs refund: [DELEGATEBW.md](DELEGATEBW.md), [REFUND.md](REFUND.md).
 
