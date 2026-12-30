@@ -6,28 +6,41 @@ on:
   pull_request:
     branches: [main]
 
+env:
+  CDT_IMAGE: waxteam/cdt:v5.0.3wax02-v4.1.0
+
 jobs:
   compile-and-verify:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/antelopeio/cdt:4.1.0
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Pull pinned CDT image
+        run: docker pull "$CDT_IMAGE"
+
       - name: Compile
         run: |
           mkdir -p build
-          shopt -s nullglob
-          sources=(contracts/src/*.cpp)
-          if [ ${#sources[@]} -eq 0 ]; then
-            echo "No contracts/src/*.cpp — tooling-only quest."
-            exit 0
-          fi
-          cdt-cpp -I ./contracts/include -I ./include \
-            -O3 -Wall -Wextra -Werror --abigen \
-            "${sources[@]}" \
-            -o ./build/contract.wasm
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE":/work \
+            -w /work \
+            "$CDT_IMAGE" \
+            bash -lc '
+              set -euo pipefail
+              apt-get update -qq
+              DEBIAN_FRONTEND=noninteractive apt-get install -y -qq libz3-4 libxml2 >/dev/null
+              shopt -s nullglob
+              sources=(contracts/src/*.cpp)
+              if [ ${#sources[@]} -eq 0 ]; then
+                echo "No contracts/src/*.cpp — tooling-only quest."
+                exit 0
+              fi
+              cdt-cpp -I ./contracts/include -I ./include \
+                -O3 -Wall -Wextra -Werror -Wno-unused-parameter --abigen \
+                "${sources[@]}" \
+                -o ./build/px_cpu_sponsor.wasm
+            '
 
       - name: SHA-256 manifest
         run: |
