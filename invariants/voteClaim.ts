@@ -40,7 +40,7 @@ export function buildVoteProducerAction(input: {
     }
   }
   if (producers.length > MAX_PRODUCERS) {
-    return fail(`at most ${MAX_PRODUCERS} producers");
+    return fail(`at most ${MAX_PRODUCERS} producers`);
   }
   const seen = new Set<string>();
   for (const p of producers) {
